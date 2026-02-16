@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
-
+import java.util.Scanner;
 @Service
 public class ArrayOperationService
 {
@@ -78,5 +78,52 @@ public class ArrayOperationService
         return sum;
     }
 
+    public  int[][] addMatrix(int[][] A, int[][] B) {
+        int rows =A.length;
+        int columns = A[0].length;
+        int[][] sumMatrix = new int[rows][columns];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+                sumMatrix[i][j] = A[i][j] + B[i][j];
+            }
+        }
+        return sumMatrix;
+    }
 
+    public  int[][] subtractMatrix(int[][] C, int[][] D)
+    {
+        int rows =C.length;
+        int columns = C[0].length;
+        int[][] subtractMatrix = new int[rows][columns];
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                subtractMatrix[i][j] = C[i][j] - D[i][j];
+            }
+        }
+        return subtractMatrix;
+    }
+
+    public int[][] multiplyMatrix(int[][] A,int[][] B)
+    {
+        int rows = A.length;
+        int columns = A[0].length;
+        int[][] multiplyMatrix = new int[rows][columns];
+
+        for(int i=0;i<rows;i++)
+        {
+            for(int j=0;j<columns;j++)
+            {
+                multiplyMatrix[i][j] = 0;
+                for(int k=0;k<A.length;k++)
+                {
+                    multiplyMatrix[i][j] = multiplyMatrix[i][j] + A[i][k]*B[k][j];
+                }
+            }
+        }
+        return multiplyMatrix;
+
+    }
 }

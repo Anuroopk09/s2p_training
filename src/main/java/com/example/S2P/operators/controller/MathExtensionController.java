@@ -45,4 +45,11 @@ public class MathExtensionController {
     public double floor(@RequestParam double a) {
         return service.floorValue(a);
     }
+
+    //Quadratic Equation
+    @GetMapping("/quad")
+    public double[] quadratic(@RequestParam int a, @RequestParam int b, @RequestParam int c)
+    {
+        return service.quadraticEquation(a, b, c);
+    }
 }

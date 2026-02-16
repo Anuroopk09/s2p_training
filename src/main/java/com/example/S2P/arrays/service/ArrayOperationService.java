@@ -2,7 +2,6 @@ package com.example.S2P.arrays.service;
 
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 @Service
@@ -68,15 +67,13 @@ public class ArrayOperationService
         }
         return count;
     }
-    public int fruitShop(int[] arr)
+    public float fruitShop(int[] arr)
     {
-        int sum=0;
+        float sum=0;
         for (int i =0;i<arr.length;i++)
         {
             sum+=arr[i];
         }
         return sum;
     }
-
-
 }
